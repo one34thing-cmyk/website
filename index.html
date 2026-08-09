@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bros Space — Digital Marketing, AI Automation and Websites for Local Businesses</title>
+<meta name="description" content="The Bros Space helps local businesses get found, trusted, contacted, booked and reviewed through Digital Marketing, AI Automation, Google Business Profile Optimization and Professional Websites.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230A1428%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 fill=%22%23C6A15B%22 font-family=%22Georgia%22 text-anchor=%22middle%22>B</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0A1428;
+    --navy-card:#101B33;
+    --navy-line:#22304d;
+    --gold:#C6A15B;
+    --gold-soft:#E4CFA1;
+    --ivory:#F4EFE4;
+    --ivory-dim:#E9E2D2;
+    --slate:#9CA6BC;
+    --slate-dim:#6C7893;
+    --teal:#2FBF9F;
+    --teal-deep:#1C7A64;
+    --coral:#D97757;
+    --max:1180px;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono:'Space Mono', monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--navy-deep);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-0.01em;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 28px;
+    border-radius:2px;
+    font-family:var(--sans);font-weight:600;font-size:14.5px;
+    letter-spacing:.01em;
+    cursor:pointer;border:1px solid transparent;
+    transition:transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-gold{background:var(--gold);color:var(--navy-deep);}
+  .btn-gold:hover{background:var(--gold-soft);}
+  .btn-ghost{border-color:rgba(244,239,228,.35);color:var(--ivory);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+  .btn-line{border-color:var(--navy-deep);color:var(--navy-deep);}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold-soft);background:var(--navy-deep);}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,20,40,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(198,161,91,.18);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;max-width:var(--max);margin:0 auto;}
+  .logo{font-family:var(--serif);font-size:21px;color:var(--ivory);letter-spacing:.01em;display:flex;align-items:center;gap:10px;}
+  .logo span{color:var(--gold);}
+  .navlinks{display:flex;gap:34px;font-size:14px;color:var(--slate);}
+  .navlinks a{transition:color .2s ease;}
+  .navlinks a:hover{color:var(--gold-soft);}
+  .navcta{display:flex;gap:14px;}
+  .burger{display:none;background:none;border:none;color:var(--ivory);font-size:24px;cursor:pointer;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:
+      radial-gradient(circle at 82% -10%, rgba(198,161,91,.16), transparent 45%),
+      radial-gradient(circle at 8% 110%, rgba(47,191,159,.10), transparent 40%),
+      var(--navy-deep);
+    color:var(--ivory);
+    padding:96px 0 80px;
+    position:relative;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.08;margin:18px 0 22px;color:var(--ivory);}
+  .hero h1 em{font-style:italic;color:var(--gold-soft);}
+  .hero p.lead{font-size:17px;color:var(--slate);max-width:520px;margin-bottom:34px;}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:46px;}
+  .trust-row{display:flex;gap:28px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--slate-dim);letter-spacing:.04em;}
+  .trust-row span{color:var(--gold-soft);}
+
+  /* signature ledger card */
+  .ledger{
+    background:var(--navy-card);
+    border:1px solid var(--navy-line);
+    border-radius:4px;
+    padding:28px 26px 22px;
+    position:relative;
+  }
+  .ledger::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--teal));
+  }
+  .ledger-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;}
+  .ledger-head .t{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-dim);}
+  .ledger-head .live{font-family:var(--mono);font-size:10.5px;color:var(--teal);display:flex;align-items:center;gap:6px;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .ledger-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-bottom:20px;}
+  .ledger-stat .n{font-family:var(--serif);font-size:30px;color:var(--ivory);font-weight:500;}
+  .ledger-stat .l{font-size:11.5px;color:var(--slate);margin-top:2px;}
+  .spark{width:100%;height:56px;display:block;}
+  .ledger-foot{margin-top:14px;font-family:var(--mono);font-size:10.5px;color:var(--slate-dim);border-top:1px solid var(--navy-line);padding-top:12px;}
+
+  /* ===== SECTION SHELLS ===== */
+  section{padding:96px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(26px,3vw,38px);margin-top:12px;color:var(--navy-deep);}
+  .section-head p{color:#555b6b;margin-top:14px;font-size:16px;}
+  .on-dark{background:var(--navy-deep);color:var(--ivory);}
+  .on-dark .section-head h2{color:var(--ivory);}
+  .on-dark .section-head p{color:var(--slate);}
+
+  /* ===== TEAM ===== */
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .team-card{background:#fff;border:1px solid #e4ddc9;padding:0;overflow:hidden;transition:transform .3s ease, box-shadow .3s ease;}
+  .team-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(10,20,40,.1);}
+  .team-photo{aspect-ratio:3/3.6;overflow:hidden;background:#0A1428;}
+  .team-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(15%) contrast(1.03);}
+  .team-body{padding:22px 24px 26px;}
+  .team-body .role{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+  .team-body h3{font-size:20px;margin-bottom:8px;}
+  .team-body p{font-size:14.5px;color:#5b5f6b;}
+  .team-loc{margin-top:12px;font-family:var(--mono);font-size:11px;color:#8a8f9c;display:flex;align-items:center;gap:6px;}
+
+  /* ===== WHAT WE DO ===== */
+  .wwd-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .wwd-col .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:16px;}
+  .wwd-col ul{list-style:none;}
+  .wwd-col li{
+    padding:14px 0;border-bottom:1px solid #e4ddc9;
+    font-size:15.5px;display:flex;align-items:baseline;gap:12px;
+  }
+  .wwd-col li::before{content:"—";color:var(--gold);font-family:var(--mono);}
+
+  /* ===== SERVICES ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--navy-line);border:1px solid var(--navy-line);}
+  .svc-card{background:var(--navy-card);padding:32px 28px;}
+  .svc-card .num{font-family:var(--mono);font-size:12px;color:var(--gold);margin-bottom:14px;}
+  .svc-card h3{font-size:19px;color:var(--ivory);margin-bottom:16px;}
+  .svc-card ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .svc-card li{font-size:13.8px;color:var(--slate);}
+
+  /* ===== WHY CHOOSE ===== */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#e4ddc9;}
+  .why-card{background:var(--ivory);padding:38px 30px;}
+  .why-card .ico{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--gold);font-family:var(--serif);font-style:italic;}
+  .why-card h3{font-size:18px;margin-bottom:10px;}
+  .why-card p{font-size:14.5px;color:#5b5f6b;}
+
+  /* ===== RESULTS / CASE STUDIES ===== */
+  .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .result-card{
+    background:var(--navy-card);border:1px solid var(--navy-line);
+    padding:28px 26px;position:relative;
+  }
+  .result-card .loc{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;}
+  .result-card h3{font-size:19px;color:var(--ivory);margin-bottom:18px;}
+  .result-metrics{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+  .rm-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--navy-line);padding-bottom:10px;}
+  .rm-row .l{font-size:13px;color:var(--slate);}
+  .rm-row .v{font-family:var(--serif);font-size:22px;color:var(--gold-soft);}
+  .result-note{font-size:13px;color:var(--slate-dim);font-style:italic;}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact-list{display:flex;flex-direction:column;gap:26px;}
+  .c-item .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+  .c-item a, .c-item div.val{font-size:16px;display:block;padding:4px 0;}
+  .c-item a{color:var(--navy-deep);border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease;}
+  .c-item a:hover{border-color:var(--gold);color:var(--teal-deep);}
+  .contact-card{
+    background:var(--navy-deep);color:var(--ivory);
+    padding:40px 34px;border-radius:4px;position:relative;overflow:hidden;
+  }
+  .contact-card::after{content:"";position:absolute;bottom:-40px;right:-40px;width:160px;height:160px;border:1px solid rgba(198,161,91,.25);border-radius:50%;}
+  .contact-card h3{font-size:23px;margin-bottom:14px;}
+  .contact-card p{color:var(--slate);font-size:14.5px;margin-bottom:26px;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--navy-deep);color:var(--slate);padding:60px 0 28px;border-top:1px solid var(--navy-line);}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+  .foot-logo{font-family:var(--serif);font-size:22px;color:var(--ivory);margin-bottom:14px;}
+  .foot-logo span{color:var(--gold);}
+  .foot-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+  .foot-col a,.foot-col div{display:block;font-size:14px;color:var(--slate);margin-bottom:10px;}
+  .foot-col a:hover{color:var(--gold-soft);}
+  .foot-bottom{border-top:1px solid var(--navy-line);padding-top:22px;font-size:12.5px;color:var(--slate-dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  /* ===== reveal on scroll ===== */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:900px){
+    .hero-grid,.wwd-grid,.contact-grid{grid-template-columns:1fr;}
+    .team-grid,.services-grid,.why-grid,.results-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .navlinks{display:none;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px;}
+    nav{padding:16px 20px;}
+    .hero{padding:56px 0 56px;}
+    .ledger-stats{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .dot{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo">The Bros <span>Space</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#results">Results</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="navcta">
+      <a href="#contact" class="btn btn-ghost">Get a free consultation</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Digital marketing · AI automation · Websites</div>
+        <h1>Helping local businesses get found, <em>trusted</em>, contacted, booked and reviewed.</h1>
+        <p class="lead">We grow local businesses through Digital Marketing, AI Automation, Google Business Profile Optimization, and Professional Business Websites — built to turn attention into booked customers.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-gold">Get a free consultation</a>
+          <a href="#services" class="btn btn-ghost">See what we do</a>
+        </div>
+        <div class="trust-row">
+          <div>Clients across <span>India · USA · Europe · Saudi Arabia · Dubai</span></div>
+        </div>
+      </div>
+
+      <div class="ledger reveal">
+        <div class="ledger-head">
+          <div class="t">Live campaign ledger</div>
+          <div class="live"><span class="dot"></span>Tracking</div>
+        </div>
+        <div class="ledger-stats">
+          <div class="ledger-stat"><div class="n" data-count="1285">0</div><div class="l">Website purchases driven</div></div>
+          <div class="ledger-stat"><div class="n" data-count="507">0</div><div class="l">Conversations started / mo</div></div>
+          <div class="ledger-stat"><div class="n" data-decimal="0.04" data-prefix="$">0</div><div class="l">Avg. cost per conversation</div></div>
+          <div class="ledger-stat"><div class="n" data-count="98">0</div><div class="l">Campaigns optimized</div></div>
+        </div>
+        <svg class="spark" viewBox="0 0 320 56" preserveAspectRatio="none">
+          <polyline points="0,44 30,40 60,42 90,30 120,34 150,18 180,22 210,10 240,16 270,6 300,14 320,4"
+            fill="none" stroke="#2FBF9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="ledger-foot">Aggregated performance across active client accounts, updated monthly.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / TEAM ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">About us</div>
+        <h2>Two founders, one growth team, and a bias for measurable results.</h2>
+        <p>The Bros Space was built by operators who'd rather ship a working ad account and a booked calendar than a slide deck. Here's who you'll be working with.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-photo"><img src="assets/mahfuzur.jpg" alt="Md Mahfuzur Rahaman, CEO and AI Automation Specialist at The Bros Space" loading="lazy"></div>
+          <div class="team-body">
+            <div class="role">Founder · CEO</div>
+            <h3>Md Mahfuzur Rahaman</h3>
+            <p>CEO and AI Automation Specialist, building AI systems that save businesses time and generate more customers.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo"><img src="assets/faisal.jpg" alt="Md Faisal Mire, Sales and Digital Marketing Strategist at The Bros Space" loading="lazy"></div>
+          <div class="team-body">
+            <div class="role">Founder · Strategy</div>
+            <h3>Md Faisal Mire</h3>
+            <p>Sales and Digital Marketing Strategist, helping local businesses grow using Google SEO, Ads and automation.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo"><img src="assets/anan.jpg" alt="Anan Jame, Marketing Team Head at The Bros Space" loading="lazy"></div>
+          <div class="team-body">
+            <div class="role">Marketing team head</div>
+            <h3>Anan Jame</h3>
+            <p>Leads the marketing team's day-to-day execution, keeping client campaigns sharp, on-brief and on schedule.</p>
+            <div class="team-loc">India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT WE DO ============ -->
+  <section class="on-dark">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">What we do</div>
+        <h2>We make it easy for customers to find you, trust you and choose you.</h2>
+      </div>
+      <div class="wwd-grid">
+        <div class="wwd-col reveal">
+          <div class="k">For your customers</div>
+          <ul>
+            <li>Get found in local search</li>
+            <li>Build trust with reviews and reputation</li>
+            <li>Get contacted faster</li>
+            <li>Get more bookings</li>
+            <li>Collect more reviews</li>
+          </ul>
+        </div>
+        <div class="wwd-col reveal">
+          <div class="k">For your Google presence</div>
+          <ul>
+            <li>Optimize Google Business Profile</li>
+            <li>Update photos and service descriptions</li>
+            <li>Fix opening hours and listing details</li>
+            <li>Add booking links and simplify the site</li>
+            <li>Follow up automatically so no lead goes cold</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Our services</div>
+        <h2>Everything a local business needs to grow online, under one roof.</h2>
+      </div>
+      <div class="services-grid reveal">
+        <div class="svc-card">
+          <div class="num">01</div>
+          <h3>Digital marketing</h3>
+          <ul>
+            <li>Google Ads · Meta Ads · TikTok Ads</li>
+            <li>Facebook & Instagram marketing</li>
+            <li>WhatsApp marketing</li>
+            <li>YouTube marketing, video SEO & ads</li>
+            <li>Email marketing</li>
+            <li>Influencer research</li>
+            <li>Lead generation</li>
+          </ul>
+        </div>
+        <div class="svc-card">
+          <div class="num">02</div>
+          <h3>Professional websites</h3>
+          <ul>
+            <li>WordPress website creation</li>
+            <li>Shopify builds</li>
+            <li>Klaviyo email flows</li>
+            <li>Website SEO</li>
+            <li>Landing pages</li>
+          </ul>
+        </div>
+        <div class="svc-card">
+          <div class="num">03</div>
+          <h3>Analytics & tracking</h3>
+          <ul>
+            <li>Web analytics setup</li>
+            <li>Google Search Console</li>
+            <li>GA4 & GTM4</li>
+            <li>Pixel & conversion API setup</li>
+          </ul>
+        </div>
+        <div class="svc-card">
+          <div class="num">04</div>
+          <h3>AI & automation</h3>
+          <ul>
+            <li>AI workflows & AI agents</li>
+            <li>MCP & RAG systems</li>
+            <li>n8n automation</li>
+            <li>Lifecycle emails</li>
+            <li>Chatbot marketing & automation</li>
+          </ul>
+        </div>
+        <div class="svc-card">
+          <div class="num">05</div>
+          <h3>Creative design</h3>
+          <ul>
+            <li>Canva design</li>
+            <li>Ad creative & copy</li>
+          </ul>
+        </div>
+        <div class="svc-card" style="display:flex;flex-direction:column;justify-content:center;">
+          <p style="color:var(--ivory);font-family:var(--serif);font-size:19px;line-height:1.4;margin-bottom:18px;">Not sure where to start? We'll audit your presence for free.</p>
+          <a href="#contact" class="btn btn-gold" style="align-self:flex-start;">Get a free consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE US ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Why The Bros Space</div>
+        <h2>Marketing, AI and web development, working as one system.</h2>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why-card"><div class="ico">01</div><h3>Get found</h3><p>Local SEO and Google Business optimization that puts you in front of customers already searching.</p></div>
+        <div class="why-card"><div class="ico">02</div><h3>Build trust</h3><p>Stronger profiles, better reviews and a website that makes a good first impression.</p></div>
+        <div class="why-card"><div class="ico">03</div><h3>Generate more leads</h3><p>Paid and organic campaigns engineered around cost per lead, not just impressions.</p></div>
+        <div class="why-card"><div class="ico">04</div><h3>Save time</h3><p>AI automation and follow-up systems handle the busywork so missed calls don't become lost customers.</p></div>
+        <div class="why-card"><div class="ico">05</div><h3>Increase bookings</h3><p>Clear booking links and simplified funnels that turn interest into appointments.</p></div>
+        <div class="why-card"><div class="ico">06</div><h3>Grow faster</h3><p>One team across marketing, AI and web, so nothing gets lost between vendors.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS / CASE STUDIES ============ -->
+  <section id="results" class="on-dark">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Proof of work</div>
+        <h2>A few results from recent campaigns.</h2>
+        <p>Real performance data pulled from ad accounts we manage — anonymized at the client's request.</p>
+      </div>
+      <div class="results-grid">
+        <div class="result-card reveal">
+          <div class="loc">Riyadh, Saudi Arabia</div>
+          <h3>E-commerce retailer</h3>
+          <div class="result-metrics">
+            <div class="rm-row"><span class="l">Website purchases</span><span class="v">1,285</span></div>
+            <div class="rm-row"><span class="l">Cost per purchase</span><span class="v">$2.30</span></div>
+            <div class="rm-row"><span class="l">Total ad spend</span><span class="v">$2,960</span></div>
+          </div>
+          <div class="result-note">Meta Ads campaign, optimized for website purchases.</div>
+        </div>
+        <div class="result-card reveal">
+          <div class="loc">United States</div>
+          <h3>Home services company</h3>
+          <div class="result-metrics">
+            <div class="rm-row"><span class="l">Conversations started</span><span class="v">507</span></div>
+            <div class="rm-row"><span class="l">Cost per conversation</span><span class="v">$0.06</span></div>
+            <div class="rm-row"><span class="l">Total ad spend</span><span class="v">$30.79</span></div>
+          </div>
+          <div class="result-note">Messaging campaign, 30-day performance window.</div>
+        </div>
+        <div class="result-card reveal">
+          <div class="loc">Asia</div>
+          <h3>Retail & consumer brand</h3>
+          <div class="result-metrics">
+            <div class="rm-row"><span class="l">Conversations started</span><span class="v">366</span></div>
+            <div class="rm-row"><span class="l">Cost per conversation</span><span class="v">$0.03</span></div>
+            <div class="rm-row"><span class="l">Total ad spend</span><span class="v">$11.76</span></div>
+          </div>
+          <div class="result-note">Engagement campaign, optimized month over month.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Contact us</div>
+        <h2 style="font-size:clamp(26px,3vw,36px);margin:12px 0 30px;">Let's talk about what's next for your business.</h2>
+        <div class="contact-list">
+          <div class="c-item">
+            <div class="k">Call us</div>
+            <a href="tel:+966563650375">+966 563-650375</a>
+          </div>
+          <div class="c-item">
+            <div class="k">Email</div>
+            <a href="mailto:faisalscalewise@gmail.com">faisalscalewise@gmail.com</a>
+            <a href="mailto:mahfuzscalewise@gmail.com">mahfuzscalewise@gmail.com</a>
+          </div>
+          <div class="c-item">
+            <div class="k">Location</div>
+            <div class="val">Sri Lanka</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Get a free consultation</h3>
+        <p>Tell us about your business and we'll send back a short, honest read on where you're leaving customers on the table — no obligation.</p>
+        <a href="mailto:faisalscalewise@gmail.com?subject=Free%20consultation%20request" class="btn btn-gold">Email us to get started</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">The Bros <span>Space</span></div>
+        <p style="max-width:320px;color:var(--slate);font-size:14px;">Helping businesses grow through Digital Marketing, AI Automation, Google Business Optimization and Professional Business Websites.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:faisalscalewise@gmail.com">faisalscalewise@gmail.com</a>
+        <a href="mailto:mahfuzscalewise@gmail.com">mahfuzscalewise@gmail.com</a>
+        <a href="tel:+966563650375">+966 563-650375</a>
+      </div>
+      <div class="foot-col">
+        <h4>Location</h4>
+        <div>Sri Lanka, South Asia</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© <span id="year"></span> The Bros Space. All rights reserved.</div>
+      <div>Digital Marketing · AI Automation · Websites</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // reveal on scroll
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // count-up numbers in the ledger
+  function animateCount(el){
+    var isDecimal = el.hasAttribute('data-decimal');
+    var target = isDecimal ? parseFloat(el.getAttribute('data-decimal')) : parseInt(el.getAttribute('data-count'), 10);
+    var prefix = el.getAttribute('data-prefix') || '';
+    var duration = 1400;
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = target * eased;
+      el.textContent = prefix + (isDecimal ? current.toFixed(2) : Math.round(current).toLocaleString());
+      if(progress < 1){ requestAnimationFrame(step); }
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count],[data-decimal]');
+  var counted = false;
+  var ledgerObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && !counted){
+        counted = true;
+        counters.forEach(animateCount);
+      }
+    });
+  },{threshold:0.4});
+  var ledgerEl = document.querySelector('.ledger');
+  if(ledgerEl) ledgerObserver.observe(ledgerEl);
+</script>
+
+</body>
+</html>
